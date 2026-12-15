@@ -1,0 +1,66 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/transactor.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/transactor.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=valid-apply result=ACCEPT tesSUCCESS balance=990 seq=6
+case=past-sequence result=REJECT tefPAST_SEQ
+case=future-sequence result=REJECT terPRE_SEQ
+case=seq-and-ticket result=REJECT temSEQ_AND_TICKET
+case=ticket-apply result=ACCEPT tesSUCCESS balance=990 seq=5
+case=ticket-reuse result=REJECT tefNO_TICKET
+case=future-ticket result=REJECT terPRE_TICKET
+case=insufficient-fee result=REJECT telINSUF_FEE_P
+case=balance-below-fee result=REJECT tecINSUFF_FEE
+case=negative-fee result=REJECT temBAD_FEE
+case=master-disabled result=REJECT tefMASTER_DISABLED
+case=bad-signature result=REJECT tefBAD_AUTH
+case=multisig-quorum-met result=ACCEPT tesSUCCESS balance=990 seq=6
+case=multisig-quorum-failed result=REJECT tefBAD_SIGNATURE-quorum
+case=not-multi-signing result=REJECT tefBAD_SIGNATURE-quorum
+case=wrong-prior-tx result=REJECT tefWRONG_PRIOR
+case=past-last-ledger result=REJECT tefMAX_LEDGER
+case=already-applied result=REJECT tefALREADY
+case=amendment-gating-modelled result=ACCEPT feature-gated-preflight-modelled
+case=account-deletion-interaction-modelled result=ACCEPT deleted-account-terNO_ACCOUNT-modelled
+case=resource-exhaustion-10000-applies result=ACCEPT seq=10005
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=f828d3cbb2f45c7994a3932297f53e9ee2bca662d1b31593918ebb1cabc62ce2 actual=0940ddd02381ac5f2b88b5d2a7b1bb2eb3ac92f0a50ebef8a772d61cfc304eda result=ABORT before-regeneration
+result case=account-deletion-interaction-modelled final=ACCEPT deleted-account-terNO_ACCOUNT-modelled
+result case=already-applied final=REJECT tefALREADY
+result case=amendment-gating-modelled final=ACCEPT feature-gated-preflight-modelled
+result case=bad-signature final=REJECT tefBAD_AUTH
+result case=balance-below-fee final=REJECT tecINSUFF_FEE
+result case=future-sequence final=REJECT terPRE_SEQ
+result case=future-ticket final=REJECT terPRE_TICKET
+result case=insufficient-fee final=REJECT telINSUF_FEE_P
+result case=manifest-tamper final=ABORT before-regeneration
+result case=master-disabled final=REJECT tefMASTER_DISABLED
+result case=multisig-quorum-failed final=REJECT tefBAD_SIGNATURE-quorum
+result case=multisig-quorum-met final=ACCEPT tesSUCCESS balance=990 seq=6
+result case=negative-fee final=REJECT temBAD_FEE
+result case=not-multi-signing final=REJECT tefBAD_SIGNATURE-quorum
+result case=past-last-ledger final=REJECT tefMAX_LEDGER
+result case=past-sequence final=REJECT tefPAST_SEQ
+result case=resource-exhaustion-10000-applies final=ACCEPT seq=10005
+result case=seq-and-ticket final=REJECT temSEQ_AND_TICKET
+result case=shrunk-manifest final=ABORT before-regeneration
+result case=ticket-apply final=ACCEPT tesSUCCESS balance=990 seq=5
+result case=ticket-reuse final=REJECT tefNO_TICKET
+result case=valid-apply final=ACCEPT tesSUCCESS balance=990 seq=6
+result case=wrong-prior-tx final=REJECT tefWRONG_PRIOR
+harness=PASS
+report.md: OK
+README.md: OK
+harness/transactor.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
